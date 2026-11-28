@@ -111,7 +111,7 @@ function showTypingIndicator() {
   typingDiv.className = "msg-row";
   typingDiv.innerHTML = `
     <div class="msg-avatar msg-avatar-agent">BS</div>
-    <div class="msg-content msg-agent" style="padding: 10px 14px; font-size: 13px; color: #0284c7; display: flex; align-items: center; gap: 8px;">
+    <div class="msg-content msg-agent" style="padding: 10px 14px; font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px;">
       
       <span>MediAgent đang phân tích triệu chứng & đối soát tri thức y khoa...</span>
     </div>
@@ -239,7 +239,7 @@ function runLocalClinicalEngine(text) {
     return {
       triage: "GREEN",
       reply_html: (
-        `<div style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 12px; color: #0f766e;">` +
+        `<div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; color: #1e293b;">` +
           `<strong>KẾT QUẢ TÍNH TOÁN TIỀN LÂM SÀNG TẤT ĐỊNH (CHÍNH XÁC 100%):</strong><br><br>` +
           `1. <strong>THANG ĐIỂM CURB-65 (Độ nặng Viêm phổi):</strong><br>` +
           `• Nhịp thở: 24 lần/phút (0đ) | Huyết áp: 115/75 mmHg (0đ) | Ý thức: Tỉnh táo (0đ)<br>` +
@@ -533,16 +533,16 @@ function openReportModal() {
     : "• Ho có đờm vàng xanh<br>• Sốt nhẹ 38°C<br>• Đau rát họng";
 
   content.innerHTML = `
-    <div style="border-bottom: 2px solid #0284c7; padding-bottom: 10px; margin-bottom: 14px;">
-      <h3 style="color: #0369a1; font-size: 16px; margin-bottom: 4px;">PHIẾU TỔNG KẾT KHÁM SÀNG LỌC TIỀN LÂM SÀNG</h3>
-      <div style="font-size: 12px; color: #64748b;">Hệ thống Tác tử MediAgent • Bệnh viện Đa khoa Tỉnh Bình Định</div>
+    <div style="border-bottom: 1.5px solid #1e293b; padding-bottom: 8px; margin-bottom: 12px;">
+      <h3 style="color: #0f172a; font-size: 15px; margin-bottom: 2px;">PHIẾU TỔNG KẾT KHÁM SÀNG LỌC TIỀN LÂM SÀNG</h3>
+      <div style="font-size: 11.5px; color: #64748b;">Hệ thống Tác tử MediAgent • Bệnh viện Đa khoa Tỉnh Bình Định</div>
     </div>
     
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 14px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px; background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 12px;">
       <div><strong>Họ tên:</strong> ${patient.name}</div>
       <div><strong>Mã bệnh nhân:</strong> ${patient.id}</div>
       <div><strong>Tuổi / Giới:</strong> ${patient.age} tuổi • ${patient.gender}</div>
-      <div><strong>Tiền sử dị ứng:</strong> <span style="color: #dc2626; font-weight: bold;">${patient.allergy}</span></div>
+      <div><strong>Tiền sử dị ứng:</strong> <span style="color: #991b1b; font-weight: 600;">${patient.allergy}</span></div>
     </div>
 
     <div style="margin-bottom: 12px;">
@@ -554,7 +554,7 @@ function openReportModal() {
 
     <div style="margin-bottom: 12px;">
       <strong style="color: #1e293b; font-size: 13px;">2. Chẩn đoán sơ bộ định hướng:</strong>
-      <div style="font-size: 13px; color: #0284c7; font-weight: bold; margin-top: 4px; padding-left: 10px;">
+      <div style="font-size: 13px; color: #0f172a; font-weight: 600; margin-top: 4px; padding-left: 10px;">
         ${document.getElementById("diagnosis-box").querySelector(".diag-name").textContent} (${document.getElementById("diagnosis-box").querySelector(".diag-prob").textContent})
       </div>
     </div>
