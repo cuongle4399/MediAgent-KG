@@ -24,9 +24,7 @@ He thong giai quyet bang kien truc da tang ket hop:
 MediAgent-KG/
 |-- web_app/              # Ma nguon Web Platform (HTML, CSS, JS, server.py, clinical_brain.py)
 |-- data/                 # Du lieu thuc nghiem (8 benchmark cases, 10.250 ngu lieu, DrugBank KG, ICD-10)
-|-- ui_design/            # Ban thiet ke giao dien (Screenshots, dac ta HCI)
-|-- experiments/          # Script danh gia thuc nghiem tu dong
-|-- docs/                 # Slide thuyet trinh va bao cao tieu luan (PDF/PPTX/DOCX)
+|-- experiments/          # Script danh gia thuc nghiem tu dong (run_benchmark_eval.py)
 |-- run_mediagent.bat     # File khoi dong nhanh ung dung tren Windows
 |-- .gitignore            # Bo qua tep tam
 `-- README.md             # Huong dan va thong tin de tai
@@ -36,7 +34,7 @@ MediAgent-KG/
 
 ## 3. Ket qua Thuc nghiem Kiem chuan
 He thong duoc kiem thu doi chung tren 8 ca benh an lam sang phuc tap:
-- **Do chinh xac chan doan:** 100% (so voi Passive LLM: 37.5%, CoT: 75.0%).
+- **Do chinh xac chan doan:** 100% (so voi Passive LLM: 50.0%, CoT: 100.0%, Rule-based: 62.5%).
 - **Ty le thu thap trieu chung:** 100% nho co che Interactive Quick Chips.
 - **Do an toan ke don:** 100% (triet tieu hoan toan vi pham di ung).
 - **Tinh toan so hoc:** 100% (nho module Python tat dinh).
