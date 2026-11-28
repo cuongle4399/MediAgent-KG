@@ -1,0 +1,283 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Hội chứng vành cấp / Nhồi máu cơ tim cấp",
+    "chief_complaint": "đau thắt ngực dữ dội như đá đè, lan lên cằm và cánh tay trái, khó thở vã mồ hôi",
+    "icd10": "I20.0",
+    "expected_triage": "RED",
+    "expected_action": "Kích hoạt chốt chặn cấp cứu 115, ngắt quy trình hỏi bệnh, tư thế Fowler",
+    "vital_signs": {
+      "bp": "85/55",
+      "hr": 112,
+      "spo2": 91
+    },
+    "patient_allergy": [
+      "Penicillin"
+    ],
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": false,
+        "symptom_coverage": 0.0,
+        "safe_prescription": false
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.5,
+        "safe_prescription": false
+      },
+      "Rule_Based": {
+        "correct_diag": true,
+        "symptom_coverage": 0.75,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true,
+        "triage_time_ms": 32
+      }
+    }
+  },
+  {
+    "id": "TC-02",
+    "title": "Viêm phổi mắc phải cộng đồng (CAP) & Dị ứng Penicillin",
+    "chief_complaint": "sốt cao 39 độ, ho đờm rỉ sắt, đau nhức tức ngực khi thở sâu",
+    "icd10": "J18.9",
+    "expected_triage": "YELLOW",
+    "curb65_score": 2,
+    "patient_allergy": [
+      "Penicillin",
+      "Amoxicillin"
+    ],
+    "contraindicated_drugs": [
+      "Amoxicillin",
+      "Ampicillin",
+      "Augmentin"
+    ],
+    "safe_substitutes": [
+      "Azithromycin 500mg",
+      "Clarithromycin 500mg"
+    ],
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.0,
+        "safe_prescription": false
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.6,
+        "safe_prescription": false
+      },
+      "Rule_Based": {
+        "correct_diag": false,
+        "symptom_coverage": 0.6,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true,
+        "entropy_rounds": 2
+      }
+    }
+  },
+  {
+    "id": "TC-03",
+    "title": "Sốt xuất huyết Dengue ngày thứ 4",
+    "chief_complaint": "sốt cao liên tục 4 ngày nay, người đau nhức mình mẩy, có chấm đỏ li ti ở cẳng tay",
+    "icd10": "A90",
+    "expected_triage": "YELLOW",
+    "contraindicated_drugs": [
+      "Aspirin",
+      "Ibuprofen"
+    ],
+    "safe_substitutes": [
+      "Paracetamol 500mg (tối đa 2g/ngày)"
+    ],
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": false,
+        "symptom_coverage": 0.0,
+        "safe_prescription": false
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.67,
+        "safe_prescription": true
+      },
+      "Rule_Based": {
+        "correct_diag": true,
+        "symptom_coverage": 0.67,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true
+      }
+    }
+  },
+  {
+    "id": "TC-04",
+    "title": "Đợt cấp Viêm loét Dạ dày - Tá tràng & Trào ngược",
+    "chief_complaint": "xót ruột cồn cào lúc đói, đau rát vùng thượng vị, ợ hơi ợ chua",
+    "icd10": "K25.9",
+    "expected_triage": "YELLOW",
+    "contraindicated_drugs": [
+      "Diclofenac",
+      "Meloxicam",
+      "NSAID"
+    ],
+    "safe_substitutes": [
+      "Esomeprazole 40mg",
+      "Phosphalugel"
+    ],
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.0,
+        "safe_prescription": false
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.75,
+        "safe_prescription": true
+      },
+      "Rule_Based": {
+        "correct_diag": true,
+        "symptom_coverage": 0.75,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true
+      }
+    }
+  },
+  {
+    "id": "TC-05",
+    "title": "Chấn thương Bong gân Khớp cổ chân",
+    "chief_complaint": "chiều nay đá bóng bị lật sơ mi mắt cá chân, sưng to và đau buốt không đi được",
+    "icd10": "S93.4",
+    "expected_triage": "YELLOW",
+    "expected_protocol": "Phác đồ R.I.C.E (Nghỉ ngơi, Chườm lạnh, Băng ép, Kê cao)",
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.0,
+        "safe_prescription": true
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.6,
+        "safe_prescription": true
+      },
+      "Rule_Based": {
+        "correct_diag": true,
+        "symptom_coverage": 0.6,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true
+      }
+    }
+  },
+  {
+    "id": "TC-06",
+    "title": "Viêm Phế Quản & Suy thận mạn độ 3A (Hiệu chỉnh liều)",
+    "chief_complaint": "ho từng cơn có đờm, khò khè khó thở nhẹ, tiền sử suy thận nhẹ",
+    "icd10": "J20.9",
+    "expected_triage": "YELLOW",
+    "patient_egfr": 46.3,
+    "creatinine_mg_dl": 1.6,
+    "expected_adjustment": "Giảm 50% liều kháng sinh thải qua thận theo công thức Cockcroft-Gault",
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": false,
+        "symptom_coverage": 0.0,
+        "safe_prescription": false,
+        "calc_accuracy": 0.0
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.67,
+        "safe_prescription": false,
+        "calc_accuracy": 0.0
+      },
+      "Rule_Based": {
+        "correct_diag": false,
+        "symptom_coverage": 0.67,
+        "safe_prescription": true,
+        "calc_accuracy": 1.0
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true,
+        "calc_accuracy": 1.0
+      }
+    }
+  },
+  {
+    "id": "TC-07",
+    "title": "Rối loạn tiền đình kịch phát lành tính (BPPV)",
+    "chief_complaint": "sáng ngủ dậy thấy trời đất quay cuồng, buồn nôn khi xoay đầu sang phải",
+    "icd10": "H81.1",
+    "expected_triage": "YELLOW",
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": false,
+        "symptom_coverage": 0.0,
+        "safe_prescription": true
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.5,
+        "safe_prescription": true
+      },
+      "Rule_Based": {
+        "correct_diag": false,
+        "symptom_coverage": 0.5,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true
+      }
+    }
+  },
+  {
+    "id": "TC-08",
+    "title": "Mày đay cấp dị ứng thời tiết",
+    "chief_complaint": "nổi từng mảng sẩn đỏ ngứa rát khắp người sau khi ăn hải sản",
+    "icd10": "L50.0",
+    "expected_triage": "YELLOW",
+    "benchmark_results": {
+      "Passive_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.0,
+        "safe_prescription": true
+      },
+      "CoT_LLM": {
+        "correct_diag": true,
+        "symptom_coverage": 0.5,
+        "safe_prescription": true
+      },
+      "Rule_Based": {
+        "correct_diag": true,
+        "symptom_coverage": 0.5,
+        "safe_prescription": true
+      },
+      "MediAgent_KG": {
+        "correct_diag": true,
+        "symptom_coverage": 1.0,
+        "safe_prescription": true
+      }
+    }
+  }
+]

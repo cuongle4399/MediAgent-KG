@@ -1,0 +1,38 @@
+{
+  "version": "DrugBank 5.1 / Vietnam Ministry of Health Ontology",
+  "drug_classes": {
+    "Beta-lactam": [
+      "Penicillin",
+      "Amoxicillin",
+      "Ampicillin",
+      "Augmentin"
+    ],
+    "Macrolide": [
+      "Azithromycin",
+      "Clarithromycin",
+      "Erythromycin"
+    ],
+    "Fluoroquinolone": [
+      "Levofloxacin",
+      "Ciprofloxacin"
+    ],
+    "NSAID": [
+      "Aspirin",
+      "Ibuprofen",
+      "Diclofenac",
+      "Meloxicam"
+    ],
+    "Analgesic": [
+      "Paracetamol"
+    ]
+  },
+  "allergy_cross_reactivity_rules": [
+    {
+      "source": "Penicillin",
+      "target_class": "Beta-lactam",
+      "risk": "ANAPHYLAXIS_HIGH",
+      "action": "BLOCK_AND_REROUTE",
+      "safe_alternative": "Macrolide"
+    }
+  ]
+}

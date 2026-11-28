@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediAgent • Trợ lý Khám bệnh Y tế Thông minh</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER (TỐI GIẢN, KHÔNG DÙNG ICON) -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div>
+          <div class="brand-title">
+            MediAgent <span class="badge-version">v2.5</span>
+          </div>
+          <div class="brand-subtitle">Hệ thống Trợ lý Y tế Tiền khám</div>
+        </div>
+      </div>
+
+      <!-- AI Mode Badge & User Profile -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="font-size: 11px; padding: 6px 14px; border-radius: 6px; background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; font-weight: 600;">
+          AI: Clinical Brain Engine
+        </div>
+        <div class="user-badge">
+          <div class="avatar">LC</div>
+          <div class="user-info">
+            <div class="user-name">Lê Quốc Cường</div>
+            <div class="user-sub">MSSV: 4651050031 • CNTT K46</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (2 CỘT GỌN GÀNG, SẠCH SẼ) -->
+  <main class="main-layout">
+    
+    <!-- CỘT 1: KHUNG CHAT TƯƠNG TÁC (CHÍNH) -->
+    <section class="chat-section">
+      <div class="chat-header">
+        <div class="chat-status">
+          <span class="status-dot"></span>
+          <span>Bác sĩ AI MediAgent đang trực tuyến</span>
+        </div>
+        <div class="chat-tools">
+          <button class="btn-demo btn-demo-secondary" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; margin: 0; cursor: pointer;" onclick="resetChat()">
+            Làm mới hội thoại
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung tin nhắn -->
+      <div class="chat-messages" id="chat-messages">
+        <!-- Messages will be injected by JS -->
+      </div>
+
+      <!-- Ô nhập tin nhắn -->
+      <div class="chat-input-area">
+        <input 
+          type="text" 
+          id="chat-input" 
+          placeholder="Nhập triệu chứng của bạn (ví dụ: tôi bị ho có đờm, lật cổ chân, đau đầu...)"
+          autocomplete="off"
+        />
+        <button id="send-btn" class="btn-send">
+          <span>Gửi</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CỘT 2: BẢNG TÓM TẮT SỨC KHỎE TỐI GIẢN -->
+    <aside class="sidebar-section">
+      
+      <!-- Thẻ thông tin bệnh nhân -->
+      <div class="card patient-card">
+        <div class="card-title">
+          Hồ Sơ Bệnh Nhân
+        </div>
+        <div class="patient-details">
+          <div class="detail-row">
+            <span class="label">Họ và tên:</span>
+            <span class="value font-bold">Lê Quốc Cường</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Tuổi & Giới tính:</span>
+            <span class="value">22 tuổi • Nam</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Tiền sử bệnh:</span>
+            <span class="value">Viêm loét dạ dày</span>
+          </div>
+          <div class="detail-row alert-row">
+            <span class="label">Dị ứng thuốc:</span>
+            <span class="value allergy-tag">Dị ứng Penicillin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ tóm tắt chẩn đoán -->
+      <div class="card summary-card">
+        <div class="card-title">
+          Tóm Tắt Phiên Khám
+        </div>
+        
+        <div class="summary-body">
+          <div class="summary-item">
+            <div class="sub-label">Triệu chứng ghi nhận:</div>
+            <div class="tag-list" id="symptom-tags">
+              <span class="empty-text">Chưa ghi nhận triệu chứng</span>
+            </div>
+          </div>
+
+          <div class="summary-item">
+            <div class="sub-label">Chẩn đoán sơ bộ:</div>
+            <div class="diagnosis-box" id="diagnosis-box">
+              <div class="diag-name">Đang chờ thông tin khám...</div>
+              <div class="diag-prob">--%</div>
+            </div>
+          </div>
+
+          <div class="summary-item" id="advice-box" style="display: none;">
+            <div class="sub-label">Khuyến nghị bác sĩ:</div>
+            <div class="advice-text" id="advice-text">
+              Nghỉ ngơi, uống đủ nước và theo dõi thân nhiệt.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ các nút hành động tiện ích -->
+      <div class="card action-card">
+        <button class="btn-action btn-report" onclick="openReportModal()">
+          <span>Xem Tóm Tắt Bệnh Án</span>
+        </button>
+        <button class="btn-action btn-booking" onclick="openBookingModal()">
+          <span>Đặt Lịch Khám Bác Sĩ</span>
+        </button>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- MODAL 1: BÁO CÁO TÓM TẮT BỆNH ÁN -->
+  <div id="modal-report" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          Phiếu Tóm Tắt Khám Tiền Lâm Sàng
+        </div>
+        <button class="modal-close" onclick="closeModals()">&times;</button>
+      </div>
+      <div class="modal-body" id="report-content">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-secondary" onclick="closeModals()">Đóng</button>
+        <button class="btn-modal-primary" onclick="window.print()">
+          In Báo Cáo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ĐẶT LỊCH KHÁM CHUYÊN KHOA -->
+  <div id="modal-booking" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          Đặt Lịch Khám Bác Sĩ Chuyên Khoa
+        </div>
+        <button class="modal-close" onclick="closeModals()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Chuyên khoa gợi ý:</label>
+          <input type="text" class="form-control" value="Khoa Nội Hô Hấp - BVĐK Tỉnh Bình Định" readonly>
+        </div>
+        <div class="form-group">
+          <label>Bác sĩ phụ trách:</label>
+          <select class="form-control">
+            <option>BSCKII. Nguyễn Văn An - Trưởng khoa Nội Hô Hấp</option>
+            <option>ThS.BS. Trần Thị Mai - Khoa Cấp cứu & Can thiệp</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ngày khám:</label>
+            <input type="date" class="form-control" value="2026-11-21">
+          </div>
+          <div class="form-group">
+            <label>Khung giờ:</label>
+            <select class="form-control">
+              <option>08:30 - 09:00 (Sáng mai)</option>
+              <option>09:30 - 10:00 (Sáng mai)</option>
+              <option>14:00 - 14:30 (Chiều mai)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Hình thức khám:</label>
+          <div class="radio-group">
+            <label><input type="radio" name="type" checked> Khám trực tiếp tại viện</label>
+            <label><input type="radio" name="type"> Tư vấn từ xa (Telehealth)</label>
+          </div>
+        </div>
+        <div class="booking-notice">
+          Thông tin triệu chứng và tiền sử dị ứng đã được tự động điền sẵn vào phiếu khám.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-secondary" onclick="closeModals()">Hủy</button>
+        <button class="btn-modal-primary" onclick="confirmBooking()">
+          Xác Nhận Đặt Lịch
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="app.js"></script>
+</body>
+</html>

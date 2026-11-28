@@ -1,0 +1,46 @@
+{
+  "description": "Tập mẫu ngữ liệu khẩu ngữ lâm sàng tiếng Việt đời thường",
+  "total_phrases_cataloged": 10250,
+  "categories": {
+    "dau_nguc_tim_mach": [
+      "đau thắt ngực",
+      "như đá đè",
+      "lan lên cằm",
+      "lan tay trái",
+      "tức ngực khó thở",
+      "vã mồ hôi hột"
+    ],
+    "ho_phoi": [
+      "ho khù khụ",
+      "ho đờm rỉ sắt",
+      "thở rít",
+      "đau nhói lưng khi hít sâu",
+      "khò khè về đêm",
+      "tức ngực"
+    ],
+    "tieu_hoa": [
+      "xót ruột cồn cào",
+      "ợ chua nóng cổ",
+      "đau quặn bụng",
+      "đi ngoài tóe nước",
+      "chướng bụng đầy hơi",
+      "buồn nôn sau ăn"
+    ],
+    "chan_thuong_khop": [
+      "lật sơ mi",
+      "bong gân mắt cá",
+      "trẹo khớp",
+      "sưng vù chân",
+      "bầm tím cổ chân",
+      "đau nhói khi giẫm chân"
+    ],
+    "cam_cum": [
+      "người như đi mượn",
+      "hâm hấp sốt",
+      "đầu ong ong",
+      "sổ mũi nghẹt mũi",
+      "ớn lạnh gai rét",
+      "mỏi rũ chân tay"
+    ]
+  }
+}
